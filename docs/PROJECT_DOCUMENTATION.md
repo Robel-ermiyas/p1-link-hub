@@ -13,10 +13,10 @@
 **P1. Personal Website and Link Hub** is a component-based web platform where an owner manages their public profile, curriculum vitae (CV), portfolio projects, and all external links (GitHub, LinkedIn, portfolio, notes, CV PDF) from a single role-protected admin console, while visitors browse the profile, click tracked links, and send inquiries through a contact form.
 
 ### Core Features Delivered
-1. **Manage profile, CV, and projects** (`admin-cms-service` + `/admin` console)
-2. **Manage all links on one page** — add, edit, reorder, hide/show, delete (`link-hub-service`)
-3. **Contact form with asynchronous e-mail and in-app notification** (`notification-service` + Mailpit SMTP)
-4. **Link-click report with filters and PDF/Excel export** (`report-service` + `pdfkit` / `exceljs`)
+1. **Manage profile, CV / experience, and projects** (`admin-cms-service` + `/admin` console): full Add, Edit, Hide/Show, Reorder (`↑/↓`), Delete, `4:5` Profile Photo upload/removal, and live ON/OFF toggles for the Hero 3D Tech Sphere and Experience 3D Globe.
+2. **Manage all links on one page** (`link-hub-service`): Add, Edit, Hide/Show, Reorder (`↑/↓`), Delete, and asynchronous click tracking.
+3. **Contact form with asynchronous e-mail and in-app notification** (`notification-service` + Mailpit SMTP + `/admin` unread notification badge).
+4. **Link-click report with filters and PDF / Excel / CSV export** (`report-service` + `pdfkit` / `exceljs` / Colab-ready CSV).
 
 ### Out of Scope
 - **Payment integration:** Not required for P1 per Section 7 of the assignment specification (*Payment integration: No*).
@@ -43,11 +43,11 @@ Our system comprises **6 independently packaged application components** (exceed
 | Component | Owner | Port | Responsibility | Provided Interface | Required Interface |
 |---|---|---|---|---|---|
 | **`auth-service`** | Member 2 | `4001` | User login, `bcrypt` verification, JWT issuing/verification, RBAC (`ADMIN`, `VIEWER`) | `POST /api/auth/login`, `GET /api/auth/verify`, `GET /api/auth/roles` | PostgreSQL (`users`) |
-| **`admin-cms-service`** | Member 1 | `4002` | Owner profile, CV entries, and projects CRUD | `GET/PUT /api/cms/profile`, `GET/POST/DELETE /api/cms/cv`, `GET/POST/DELETE /api/cms/projects` | `auth-service` (`/verify`), PostgreSQL |
+| **`admin-cms-service`** | Member 1 | `4002` | Owner profile, photo, visual toggles, CV/Experience & Projects CRUD + reorder | `GET/PUT /api/cms/profile`, `GET/POST/PUT/PATCH/DELETE /api/cms/cv`, `.../projects` | `auth-service` (`/verify`), PostgreSQL |
 | **`link-hub-service`** | Member 3 | `4003` | Link CRUD, reorder, visibility toggle, click counter & event publishing | `GET/POST/PUT/DELETE /api/links`, `PATCH /api/links/reorder`, `POST /api/links/:id/click` | `auth-service`, PostgreSQL, Redis Pub/Sub (`link.clicked`) |
 | **`public-web`** | Member 4 | `3000` | Public editorial profile, link hub, projects, CV, contact form, and `/admin` console | Web UI routes `/` and `/admin` | All 5 REST component APIs |
 | **`notification-service`** | Member 5 | `4004` | Contact form ingestion, Redis consumer, SMTP email & in-app alert logging | `POST /api/contact`, `GET /api/notifications`, `GET /api/contact/messages` | `auth-service`, PostgreSQL, Redis (`contact.submitted`), Mailpit SMTP |
-| **`report-service`** | Member 6 | `4005` | Click event consumer, multi-filter analytics, PDF & Excel exports | `GET /api/reports/clicks`, `GET /api/reports/clicks/export?format=pdf\|xlsx` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
+| **`report-service`** | Member 6 | `4005` | Click event consumer, multi-filter analytics, PDF / Excel / CSV exports | `GET /api/reports/clicks`, `GET /api/reports/clicks/export?format=pdf\|xlsx\|csv` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
 
 ---
 
@@ -57,7 +57,7 @@ Our system comprises **6 independently packaged application components** (exceed
   - `ADMIN` — full CRUD access to profile, CV, projects, links, reordering, visibility, reports, and notification logs.
   - `VIEWER` — read-only access to reports and notification logs; mutating CMS/link endpoints return HTTP `403 Forbidden`.
 - **Notification Component (`notification-service`)**: Event-driven via Redis Pub/Sub (`contact.submitted`). Sends formatted SMTP email to **Mailpit** (`http://localhost:8025`) and records an in-app notification row in PostgreSQL.
-- **Report Management Component (`report-service`)**: Supports filtering by **date range, country, device, and link ID**, with binary downloads in **both PDF (`pdfkit`) and Excel (`exceljs`)**.
+- **Report Management Component (`report-service`)**: Supports filtering by **date range, country, device, and link ID**, with binary downloads in **PDF (`pdfkit`), Excel (`exceljs`), and Colab-ready CSV**.
 - **Payment Integration**: Explicitly **not required** for P1.
 
 ---

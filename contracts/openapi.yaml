@@ -223,10 +223,10 @@ paths:
   /api/reports/clicks/export:
     get:
       tags: [Reports]
-      summary: Export filtered report as PDF or Excel (XLSX)
+      summary: Export filtered report as PDF, Excel (XLSX), or Colab-ready CSV
       security: [{ bearerAuth: [] }]
       parameters:
-        - { in: query, name: format, required: true, schema: { type: string, enum: [pdf, xlsx] } }
+        - { in: query, name: format, required: true, schema: { type: string, enum: [pdf, xlsx, csv] } }
         - { in: query, name: country, schema: { type: string } }
         - { in: query, name: device, schema: { type: string } }
       responses:
