@@ -1,9 +1,5 @@
 # P1. Personal Website and Link Hub
 
-**Course:** SWEG5107 — Software Component Design (5th Year Software Engineering)  
-**Institution:** Addis Ababa Science and Technology University  
-**Submission Deadline:** 18 December 2026
-
 A component-based personal website and unified link hub built with **6 containerized application components**, explicit **OpenAPI 3.0** and **AsyncAPI 2.6** interface contracts, **event-driven Redis Pub/Sub messaging**, **Mailpit SMTP + in-app notifications**, **filtered PDF / Excel / CSV reporting**, **two-role RBAC authentication**, **GitHub Actions CI**, and a **Google Colab data-analysis notebook**.
 
 > **Data Notice (Section 10):** All profile, CV, project, contact, and click-analytics records in this repository are **100% synthetic / anonymised**. No real personal data is stored.
@@ -32,7 +28,7 @@ A component-based personal website and unified link hub built with **6 container
 | Area | Selected Tool | Why Selected & Output Produced |
 |---|---|---|
 | **1. Repositories** | **GitHub** | `main` (stable releases) + `develop` (integration) + feature branches (`feat/<component>`), peer-reviewed Pull Requests, meaningful commits per member, setup `README.md`, and **GitHub Actions CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). |
-| **1 & 4. Repositories & Data Analysis** | **Google Colab (Python · pandas · NumPy)** | Notebook [`analytics/link_clicks_analysis.ipynb`](analytics/link_clicks_analysis.ipynb) cleans, aggregates, and plots link clicks by **day, country, device, and link title** from synthetic/exported CSV data ([`analytics/link_clicks_synthetic.csv`](analytics/link_clicks_synthetic.csv)). *(Paste shared Colab link here before final submission.)* |
+| **1 & 4. Repositories & Data Analysis** | **Google Colab (Python · pandas · NumPy)** | Notebook [`analytics/link_clicks_analysis.ipynb`](analytics/link_clicks_analysis.ipynb) cleans, aggregates, and plots link clicks by **day, country, device, and link title** from synthetic/exported CSV data ([`analytics/link_clicks_synthetic.csv`](analytics/link_clicks_synthetic.csv)). **[Open in Google Colab →](https://colab.research.google.com/drive/10LYz-H-znVB4GiYExg2J9zjyw5TIo68n?usp=sharing)** |
 | **2. Collaboration** | **Trello** | Lightweight Kanban board (`To Do / Doing / Review / Done`) coordinating all 6 components, contracts, tests, docs, and demo prep. |
 
 ---
