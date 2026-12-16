@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+dist/
+build/
+.next/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Coverage & temp
+coverage/
+tmp/
+
+# Local reference & internal handoff guides (never commit)
+reference/
+docs/TEAM_TELEGRAM_BRIEFS.md
+docs/TRELLO_BOARD_GUIDE.md

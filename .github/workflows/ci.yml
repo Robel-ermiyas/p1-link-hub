@@ -1,0 +1,69 @@
+name: CI — Build & Test
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test-services:
+    name: Unit Tests (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service:
+          - services/auth-service
+          - services/admin-cms-service
+          - services/link-hub-service
+          - services/notification-service
+          - services/report-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install & test if component exists
+        run: |
+          if [ ! -f "${{ matrix.service }}/package.json" ]; then
+            echo "Skipping ${{ matrix.service }} (not merged yet)."
+            exit 0
+          fi
+          cd "${{ matrix.service }}"
+          npm install
+          npm test
+
+  integration-contract-test:
+    name: Cross-Component Integration Test
+    runs-on: ubuntu-latest
+    needs: test-services
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify contracts & cross-service payload compatibility
+        run: |
+          if [ ! -f "services/link-hub-service/src/links.js" ] || [ ! -f "services/report-service/src/reports.js" ] || [ ! -f "services/notification-service/src/notifier.js" ]; then
+            echo "Skipping cross-service integration test until link-hub, report, and notification services are merged."
+            exit 0
+          fi
+          node --test tests/integration/contract.test.js
+
+  build-frontend:
+    name: Build Public Web (Next.js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install & build public-web if present
+        run: |
+          if [ ! -f "apps/public-web/package.json" ]; then
+            echo "Skipping apps/public-web (not merged yet)."
+            exit 0
+          fi
+          cd apps/public-web
+          npm install
+          npm run build

@@ -1,0 +1,233 @@
+openapi: 3.0.3
+info:
+  title: P1 Personal Website & Link Hub — Component API Contracts
+  version: 1.0.0
+  description: >
+    Unified OpenAPI 3.0 specification documenting the provided REST interfaces
+    of all five backend components in the SWEG5107 P1 Personal Website and Link Hub.
+servers:
+  - url: http://localhost:4001
+    description: auth-service (Member 2)
+  - url: http://localhost:4002
+    description: admin-cms-service (Member 1)
+  - url: http://localhost:4003
+    description: link-hub-service (Member 3)
+  - url: http://localhost:4004
+    description: notification-service (Member 5)
+  - url: http://localhost:4005
+    description: report-service (Member 6)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 6 }
+    AuthUser:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string }
+        full_name: { type: string }
+        role: { type: string, enum: [ADMIN, VIEWER] }
+    Profile:
+      type: object
+      properties:
+        full_name: { type: string }
+        headline: { type: string }
+        tagline: { type: string }
+        bio: { type: string }
+        location: { type: string }
+        email_public: { type: string }
+        availability_status: { type: string }
+        cv_url: { type: string }
+    LinkItem:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        url: { type: string, format: uri }
+        category: { type: string }
+        description: { type: string }
+        icon_key: { type: string }
+        is_visible: { type: boolean }
+        sort_order: { type: integer }
+        click_count: { type: integer }
+    ContactSubmission:
+      type: object
+      required: [sender_name, sender_email, subject, message]
+      properties:
+        sender_name: { type: string }
+        sender_email: { type: string, format: email }
+        subject: { type: string }
+        message: { type: string }
+    ReportSummary:
+      type: object
+      properties:
+        total_clicks: { type: integer }
+        by_link: { type: array, items: { type: object } }
+        by_country: { type: array, items: { type: object } }
+        by_device: { type: array, items: { type: object } }
+        by_day: { type: array, items: { type: object } }
+        events: { type: array, items: { type: object } }
+
+paths:
+  # --- auth-service (4001) ---
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate user and issue JWT token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200': { description: Authenticated with token and user role }
+        '401': { description: Invalid credentials }
+  /api/auth/verify:
+    get:
+      tags: [Auth]
+      summary: Verify JWT and return user identity and role (required by CMS, Link Hub, Notification, Report)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Valid token with user payload }
+        '401': { description: Missing or invalid token }
+  /api/auth/roles:
+    get:
+      tags: [Auth]
+      summary: List supported system roles
+      responses:
+        '200': { description: Returns ADMIN and VIEWER roles }
+
+  # --- admin-cms-service (4002) ---
+  /api/cms/profile:
+    get:
+      tags: [CMS]
+      summary: Get public owner profile
+      responses:
+        '200': { description: Profile object }
+    put:
+      tags: [CMS]
+      summary: Update owner profile (ADMIN only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Updated profile }
+        '403': { description: Forbidden for non-ADMIN role }
+  /api/cms/cv:
+    get:
+      tags: [CMS]
+      summary: List CV entries (experience, education, skill, credential)
+      responses:
+        '200': { description: Array of CV entries }
+    post:
+      tags: [CMS]
+      summary: Create CV entry (ADMIN only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Created CV entry }
+  /api/cms/projects:
+    get:
+      tags: [CMS]
+      summary: List portfolio projects
+      responses:
+        '200': { description: Array of projects }
+    post:
+      tags: [CMS]
+      summary: Create project (ADMIN only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Created project }
+
+  # --- link-hub-service (4003) ---
+  /api/links:
+    get:
+      tags: [LinkHub]
+      summary: List links (public returns visible only; includeHidden=true requires ADMIN)
+      parameters:
+        - in: query
+          name: includeHidden
+          schema: { type: boolean }
+      responses:
+        '200': { description: Ordered list of links }
+    post:
+      tags: [LinkHub]
+      summary: Add a new link (ADMIN only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Created link }
+  /api/links/reorder:
+    patch:
+      tags: [LinkHub]
+      summary: Batch update link display order (ADMIN only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Reordered links }
+  /api/links/{id}/click:
+    post:
+      tags: [LinkHub]
+      summary: Record link click and publish link.clicked event to Redis
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Click recorded and event published }
+
+  # --- notification-service (4004) ---
+  /api/contact:
+    post:
+      tags: [Notification]
+      summary: Submit contact form and emit contact.submitted event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContactSubmission' }
+      responses:
+        '201': { description: Contact message received and notification queued }
+  /api/notifications:
+    get:
+      tags: [Notification]
+      summary: List in-app notifications and delivery log (ADMIN/VIEWER)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Array of notification logs }
+
+  # --- report-service (4005) ---
+  /api/reports/clicks:
+    get:
+      tags: [Reports]
+      summary: Get filtered link-click analytics summary (ADMIN/VIEWER)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: startDate, schema: { type: string, format: date } }
+        - { in: query, name: endDate, schema: { type: string, format: date } }
+        - { in: query, name: country, schema: { type: string } }
+        - { in: query, name: device, schema: { type: string, enum: [desktop, mobile, tablet] } }
+        - { in: query, name: linkId, schema: { type: string } }
+      responses:
+        '200':
+          description: Filtered click report
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReportSummary' }
+  /api/reports/clicks/export:
+    get:
+      tags: [Reports]
+      summary: Export filtered report as PDF or Excel (XLSX)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: format, required: true, schema: { type: string, enum: [pdf, xlsx] } }
+        - { in: query, name: country, schema: { type: string } }
+        - { in: query, name: device, schema: { type: string } }
+      responses:
+        '200': { description: Binary PDF or XLSX file download }

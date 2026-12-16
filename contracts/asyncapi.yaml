@@ -1,0 +1,66 @@
+asyncapi: 2.6.0
+info:
+  title: P1 Personal Website & Link Hub — Event Contracts
+  version: 1.0.0
+  description: >
+    AsyncAPI 2.6 specification for loose-coupled event communication over Redis Pub/Sub
+    between link-hub-service, notification-service, and report-service.
+
+servers:
+  redisBus:
+    url: redis://redis:6379
+    protocol: redis
+    description: Shared Redis Pub/Sub event broker
+
+channels:
+  link.clicked:
+    description: Published when a visitor clicks a link on the Link Hub page.
+    subscribe:
+      summary: Published by link-hub-service
+      message:
+        $ref: '#/components/messages/LinkClickedEvent'
+    publish:
+      summary: Consumed by report-service to persist analytics
+      message:
+        $ref: '#/components/messages/LinkClickedEvent'
+
+  contact.submitted:
+    description: Published when a visitor submits the public contact form.
+    subscribe:
+      summary: Published by notification-service HTTP handler
+      message:
+        $ref: '#/components/messages/ContactSubmittedEvent'
+    publish:
+      summary: Consumed by notification-service worker to send email (Mailpit) and in-app alert
+      message:
+        $ref: '#/components/messages/ContactSubmittedEvent'
+
+components:
+  messages:
+    LinkClickedEvent:
+      name: LinkClickedEvent
+      contentType: application/json
+      payload:
+        type: object
+        required: [link_id, link_title, country, device, referrer, clicked_at]
+        properties:
+          link_id: { type: string, format: uuid }
+          link_title: { type: string }
+          country: { type: string, example: Ethiopia }
+          device: { type: string, enum: [desktop, mobile, tablet] }
+          referrer: { type: string, example: direct }
+          clicked_at: { type: string, format: date-time }
+
+    ContactSubmittedEvent:
+      name: ContactSubmittedEvent
+      contentType: application/json
+      payload:
+        type: object
+        required: [message_id, sender_name, sender_email, subject, message, submitted_at]
+        properties:
+          message_id: { type: string, format: uuid }
+          sender_name: { type: string }
+          sender_email: { type: string, format: email }
+          subject: { type: string }
+          message: { type: string }
+          submitted_at: { type: string, format: date-time }

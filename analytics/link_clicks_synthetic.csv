@@ -1,0 +1,29 @@
+date,link_title,country,device,referrer,clicks
+2026-12-01,GitHub,Ethiopia,desktop,direct,8
+2026-12-01,LinkedIn,Ethiopia,mobile,direct,5
+2026-12-02,Portfolio Source,Germany,desktop,linkedin,6
+2026-12-02,GitHub,United States,mobile,twitter,4
+2026-12-03,Resume (PDF),Ethiopia,desktop,linkedin,7
+2026-12-03,Technical Notes,India,desktop,google,3
+2026-12-04,GitHub,Kenya,desktop,github,5
+2026-12-04,LinkedIn,United Kingdom,tablet,direct,4
+2026-12-05,Portfolio Source,Ethiopia,mobile,telegram,9
+2026-12-05,GitHub,Ethiopia,desktop,direct,11
+2026-12-06,Resume (PDF),Germany,mobile,direct,4
+2026-12-06,LinkedIn,Canada,desktop,google,3
+2026-12-07,Portfolio Source,United States,desktop,direct,6
+2026-12-07,Technical Notes,Ethiopia,desktop,direct,5
+2026-12-08,GitHub,Ethiopia,mobile,telegram,10
+2026-12-08,LinkedIn,Ethiopia,desktop,direct,7
+2026-12-09,Resume (PDF),Ethiopia,desktop,linkedin,8
+2026-12-09,Portfolio Source,Netherlands,mobile,linkedin,5
+2026-12-10,GitHub,Germany,desktop,github,9
+2026-12-10,Technical Notes,United Kingdom,tablet,direct,4
+2026-12-11,GitHub,Ethiopia,desktop,direct,14
+2026-12-11,Portfolio Source,Ethiopia,desktop,github,11
+2026-12-12,LinkedIn,Ethiopia,mobile,direct,8
+2026-12-12,Resume (PDF),United States,desktop,direct,6
+2026-12-13,GitHub,Ethiopia,desktop,direct,13
+2026-12-13,Portfolio Source,Germany,mobile,linkedin,7
+2026-12-14,LinkedIn,Ethiopia,desktop,direct,9
+2026-12-14,Resume (PDF),Ethiopia,mobile,telegram,6
