@@ -42,12 +42,12 @@ Our system comprises **6 independently packaged application components** (exceed
 
 | Component | Owner | Port | Responsibility | Provided Interface | Required Interface |
 |---|---|---|---|---|---|
-| **`auth-service`** | Member 2 | `4001` | User login, `bcrypt` verification, JWT issuing/verification, RBAC (`ADMIN`, `VIEWER`) | `POST /api/auth/login`, `GET /api/auth/verify`, `GET /api/auth/roles` | PostgreSQL (`users`) |
-| **`admin-cms-service`** | Member 1 | `4002` | Owner profile, photo, visual toggles, CV/Experience & Projects CRUD + reorder | `GET/PUT /api/cms/profile`, `GET/POST/PUT/PATCH/DELETE /api/cms/cv`, `.../projects` | `auth-service` (`/verify`), PostgreSQL |
-| **`link-hub-service`** | Member 3 | `4003` | Link CRUD, reorder, visibility toggle, click counter & event publishing | `GET/POST/PUT/DELETE /api/links`, `PATCH /api/links/reorder`, `POST /api/links/:id/click` | `auth-service`, PostgreSQL, Redis Pub/Sub (`link.clicked`) |
-| **`public-web`** | Member 4 | `3000` | Public editorial profile, link hub, projects, CV, contact form, and `/admin` console | Web UI routes `/` and `/admin` | All 5 REST component APIs |
-| **`notification-service`** | Member 5 | `4004` | Contact form ingestion, Redis consumer, SMTP email & in-app alert logging | `POST /api/contact`, `GET /api/notifications`, `GET /api/contact/messages` | `auth-service`, PostgreSQL, Redis (`contact.submitted`), Mailpit SMTP |
-| **`report-service`** | Member 6 | `4005` | Click event consumer, multi-filter analytics, PDF / Excel / CSV exports | `GET /api/reports/clicks`, `GET /api/reports/clicks/export?format=pdf\|xlsx\|csv` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
+| **`auth-service`** | Kaleab Birhanu (`ETS0730/15`) | `4001` | User login, `bcrypt` verification, JWT issuing/verification, RBAC (`ADMIN`, `VIEWER`) | `POST /api/auth/login`, `GET /api/auth/verify`, `GET /api/auth/roles` | PostgreSQL (`users`) |
+| **`admin-cms-service`** | Robel Ermiyas (`ETS1152/15`) | `4002` | Owner profile, photo, visual toggles, CV/Experience & Projects CRUD + reorder | `GET/PUT /api/cms/profile`, `GET/POST/PUT/PATCH/DELETE /api/cms/cv`, `.../projects` | `auth-service` (`/verify`), PostgreSQL |
+| **`link-hub-service`** | Haymanot Girma (`ETS0651/15`) | `4003` | Link CRUD, reorder, visibility toggle, click counter & event publishing | `GET/POST/PUT/PATCH/DELETE /api/links`, `POST /api/links/:id/click` | `auth-service`, PostgreSQL, Redis Pub/Sub (`link.clicked`) |
+| **`public-web`** | Heaven Tadesse (`ETS0655/15`) | `3000` | Public editorial profile, link hub, projects, CV, contact form, and `/admin` console | Web UI routes `/` and `/admin` | All 5 REST component APIs |
+| **`notification-service`** | Helen Zelalem (`ETS0660/15`) | `4004` | Contact form ingestion, Redis consumer, SMTP email & in-app alert logging | `POST /api/contact`, `GET /api/notifications`, `GET /api/contact/messages` | `auth-service`, PostgreSQL, Redis (`contact.submitted`), Mailpit SMTP |
+| **`report-service`** | Helen Lemessa (`ETS0659/15`) | `4005` | Click event consumer, multi-filter analytics, PDF / Excel / CSV exports | `GET /api/reports/clicks`, `GET /api/reports/clicks/export?format=pdf\|xlsx\|csv` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
 
 ---
 

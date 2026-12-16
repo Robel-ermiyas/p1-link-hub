@@ -39,12 +39,12 @@ A component-based personal website and unified link hub built with **6 container
 
 | Component | Port | Owner | Responsibility | Provided Interface | Required Interface |
 |---|---|---|---|---|---|
-| **`public-web`** | `3000` | Member 4 | Next.js (TypeScript + Tailwind) Public Site (`/`) & Owner Console (`/admin`) | Web UI (`/`, `/admin`) | All 5 backend REST APIs (`4001`–`4005`) |
-| **`auth-service`** | `4001` | Member 2 | Login, `bcrypt` verification, JWT issuing/verification, 2-role RBAC (`ADMIN`, `VIEWER`) | `POST /api/auth/login`, `GET /api/auth/verify`, `GET /api/auth/roles` | PostgreSQL (`users`) |
-| **`admin-cms-service`** | `4002` | Member 1 | Profile, photo, visual toggles, CV/Experience & Projects CRUD + reorder | `GET/PUT /api/cms/profile`, `GET/POST/PUT/PATCH/DELETE /api/cms/cv`, `.../projects` | `auth-service` (`/verify`), PostgreSQL |
-| **`link-hub-service`** | `4003` | Member 3 | Links CRUD, reorder, visibility toggle, click tracking & event publisher | `GET/POST/PUT/PATCH/DELETE /api/links`, `POST /api/links/:id/click` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
-| **`notification-service`** | `4004` | Member 5 | Contact form ingestion, Redis consumer, SMTP email & in-app alert logging | `POST /api/contact`, `GET /api/notifications`, `GET /api/contact/messages` | `auth-service`, PostgreSQL, Redis (`contact.submitted`), Mailpit SMTP |
-| **`report-service`** | `4005` | Member 6 | Click event consumer, multi-filter analytics, PDF / Excel / CSV exports | `GET /api/reports/clicks`, `GET /api/reports/clicks/export?format=pdf\|xlsx\|csv` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
+| **`public-web`** | `3000` | Heaven Tadesse | Next.js (TypeScript + Tailwind) Public Site (`/`) & Owner Console (`/admin`) | Web UI (`/`, `/admin`) | All 5 backend REST APIs (`4001`–`4005`) |
+| **`auth-service`** | `4001` | Kaleab Birhanu | Login, `bcrypt` verification, JWT issuing/verification, 2-role RBAC (`ADMIN`, `VIEWER`) | `POST /api/auth/login`, `GET /api/auth/verify`, `GET /api/auth/roles` | PostgreSQL (`users`) |
+| **`admin-cms-service`** | `4002` | Robel Ermiyas | Profile, photo, visual toggles, CV/Experience & Projects CRUD + reorder | `GET/PUT /api/cms/profile`, `GET/POST/PUT/PATCH/DELETE /api/cms/cv`, `.../projects` | `auth-service` (`/verify`), PostgreSQL |
+| **`link-hub-service`** | `4003` | Haymanot Girma | Links CRUD, reorder, visibility toggle, click tracking & event publisher | `GET/POST/PUT/PATCH/DELETE /api/links`, `POST /api/links/:id/click` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
+| **`notification-service`** | `4004` | Helen Zelalem | Contact form ingestion, Redis consumer, SMTP email & in-app alert logging | `POST /api/contact`, `GET /api/notifications`, `GET /api/contact/messages` | `auth-service`, PostgreSQL, Redis (`contact.submitted`), Mailpit SMTP |
+| **`report-service`** | `4005` | Helen Lemessa | Click event consumer, multi-filter analytics, PDF / Excel / CSV exports | `GET /api/reports/clicks`, `GET /api/reports/clicks/export?format=pdf\|xlsx\|csv` | `auth-service`, PostgreSQL, Redis (`link.clicked`) |
 
 ### Interface Contracts, Composition & Reuse
 - **Contracts:** [`contracts/openapi.yaml`](contracts/openapi.yaml) (OpenAPI 3.0.3) and [`contracts/asyncapi.yaml`](contracts/asyncapi.yaml) (AsyncAPI 2.6.0).
