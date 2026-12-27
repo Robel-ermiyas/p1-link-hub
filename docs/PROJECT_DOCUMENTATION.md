@@ -32,7 +32,7 @@ The assignment requires at least **two** tools from Section 3. Our team selected
 |---|---|---|
 | **Repositories** | **GitHub** | One public repository with `main` (release) and `develop` (integration) branches, 6 feature branches (`feat/<component>`), reviewed Pull Requests, meaningful commits by every member, setup `README.md`, and **GitHub Actions CI** (unit tests, cross-component contract test, Next.js build). |
 | **Repositories & Data Analysis** | **Google Colab (Python / pandas / NumPy)** | Notebook `analytics/link_clicks_analysis.ipynb` cleans, transforms, and visualizes synthetic click data (`link_clicks_synthetic.csv`) by day, country, device, and link title, exporting a multi-sheet Excel summary. Linked directly from `README.md`. |
-| **Collaboration** | **Trello** | Lightweight Kanban board (`To Do / Doing / Review / Done`) tracking all 6 components, contracts, tests, docs, and demo rehearsal across our team. |
+| **Collaboration** | **Trello** | Lightweight Kanban board (`To Do / Doing / Review / Done`) tracking all 6 components, contracts, tests, docs, and demo rehearsal across our team. **[View Trello Board →](https://trello.com/b/rWJX1Bkm/p1-personal-website-link)** |
 
 ---
 

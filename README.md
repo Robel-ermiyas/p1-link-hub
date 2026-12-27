@@ -29,7 +29,7 @@ A component-based personal website and unified link hub built with **6 container
 |---|---|---|
 | **1. Repositories** | **GitHub** | `main` (stable releases) + `develop` (integration) + feature branches (`feat/<component>`), peer-reviewed Pull Requests, meaningful commits per member, setup `README.md`, and **GitHub Actions CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). |
 | **1 & 4. Repositories & Data Analysis** | **Google Colab (Python · pandas · NumPy)** | Notebook [`analytics/link_clicks_analysis.ipynb`](analytics/link_clicks_analysis.ipynb) cleans, aggregates, and plots link clicks by **day, country, device, and link title** from synthetic/exported CSV data ([`analytics/link_clicks_synthetic.csv`](analytics/link_clicks_synthetic.csv)). **[Open in Google Colab →](https://colab.research.google.com/drive/10LYz-H-znVB4GiYExg2J9zjyw5TIo68n?usp=sharing)** |
-| **2. Collaboration** | **Trello** | Lightweight Kanban board (`To Do / Doing / Review / Done`) coordinating all 6 components, contracts, tests, docs, and demo prep. |
+| **2. Collaboration** | **Trello** | Lightweight Kanban board (`To Do / Doing / Review / Done`) coordinating all 6 components, contracts, tests, docs, and demo prep. **[View Trello Board →](https://trello.com/b/rWJX1Bkm/p1-personal-website-link)** |
 
 ---
 
