@@ -6,6 +6,17 @@ A component-based personal website and unified link hub built with **6 container
 
 ---
 
+## Preview
+
+| Public Hero & 3D Tech Stack Sphere | About Portrait & Link Hub |
+|---|---|
+| ![Public Hero](docs/screenshots/hero.png) | ![About and Link Hub](docs/screenshots/about_links.png) |
+
+**Owner Console — Reports & Export (`/admin`):**
+![Admin Reports Dashboard](docs/screenshots/admin_reports.png)
+
+---
+
 ## 1. Key Features (P1 Requirements)
 
 1. **Manage Profile, CV / Experience & Projects**
@@ -101,6 +112,7 @@ docker compose exec report-service npm test
 
 ## 6. Documentation & Citations
 
-- **Full Project Documentation (8–12 page draft):** [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md)
+- **Final Project Documentation (PDF — 11 pages):** [`docs/P1_Personal_Website_and_Link_Hub_Documentation.pdf`](docs/P1_Personal_Website_and_Link_Hub_Documentation.pdf)
+- **Project Documentation (Markdown source):** [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md)
 - **System Workflows (Business, Sequence, Data Flow, CI/CD):** [`docs/diagrams/workflows.md`](docs/diagrams/workflows.md)
 - **Citations & AI Disclosure:** Documented in Section 6 of [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) (all open-source packages, Docker images, synthetic data, and AI assistant usage disclosed).
