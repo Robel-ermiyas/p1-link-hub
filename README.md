@@ -112,7 +112,7 @@ docker compose exec report-service npm test
 
 ## 6. Documentation & Citations
 
-- **Final Project Documentation (PDF — 11 pages):** [`docs/P1_Personal_Website_and_Link_Hub_Documentation.pdf`](docs/P1_Personal_Website_and_Link_Hub_Documentation.pdf)
+- **Final Project Documentation (PDF — 12 pages):** [`docs/P1_Personal_Website_and_Link_Hub_Documentation.pdf`](docs/P1_Personal_Website_and_Link_Hub_Documentation.pdf)
 - **Project Documentation (Markdown source):** [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md)
 - **System Workflows (Business, Sequence, Data Flow, CI/CD):** [`docs/diagrams/workflows.md`](docs/diagrams/workflows.md)
 - **Citations & AI Disclosure:** Documented in Section 6 of [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) (all open-source packages, Docker images, synthetic data, and AI assistant usage disclosed).
