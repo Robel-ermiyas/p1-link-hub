@@ -8,12 +8,13 @@ A component-based personal website and unified link hub built with **6 container
 
 ## Preview
 
-| Public Hero & 3D Tech Stack Sphere | About Portrait & Link Hub |
+| Public Hero & 3D Tech Stack Sphere | Experience & 3D Planetary Globe |
 |---|---|
-| ![Public Hero](docs/screenshots/hero.png) | ![About and Link Hub](docs/screenshots/about_links.png) |
+| ![Public Hero with Rotating 3D Tech Stack Sphere](docs/screenshots/hero_sphere.gif) | ![Experience Section with Rotating 3D Globe](docs/screenshots/experience_globe.gif) |
 
-**Owner Console — Reports & Export (`/admin`):**
-![Admin Reports Dashboard](docs/screenshots/admin_reports.png)
+| About Portrait & Link Hub | Owner Console — Reports & Export (`/admin`) |
+|---|---|
+| ![About and Link Hub](docs/screenshots/about_links.png) | ![Admin Reports Dashboard](docs/screenshots/admin_reports.png) |
 
 ---
 
